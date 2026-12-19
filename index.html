@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NimbusLab Cloud Hackathon</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #f6f8fa; color: #111; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+    button { padding: 10px 16px; border: 0; border-radius: 8px; background: #111; color: #fff; cursor: pointer; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>NimbusLab Cloud Hackathon</h1>
+  <div class="card">
+    <h3>Backend Health Check</h3>
+    <button onclick="checkHealth()">Check /health</button>
+    <pre id="healthOut">Click button to test...</pre>
+  </div>
+
+  <script>
+    const API_BASE = "https://nimbuslab-cloud-hackathon.onrender.com";
+
+    async function checkHealth() {
+      const out = document.getElementById("healthOut");
+      out.textContent = "Loading...";
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Error: " + err.message;
+      }
+    }
+    checkHealth();
+  </script>
+</body>
+</html>
